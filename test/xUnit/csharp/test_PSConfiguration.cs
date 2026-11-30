@@ -7,6 +7,7 @@ using System.Management.Automation;
 using System.Management.Automation.Configuration;
 using System.Management.Automation.Internal;
 using System.Reflection;
+using System.Text.Json.Nodes;
 using System.Threading;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -413,7 +414,7 @@ namespace PSTests.Sequential
         {
             // Reset the cached roots.
             FieldInfo roots = typeof(PowerShellConfig).GetField("configRoots", BindingFlags.NonPublic | BindingFlags.Instance);
-            JObject[] value = (JObject[])roots.GetValue(PowerShellConfig.Instance);
+            JsonObject[] value = (JsonObject[])roots.GetValue(PowerShellConfig.Instance);
             value[0] = null;
             value[1] = null;
         }
